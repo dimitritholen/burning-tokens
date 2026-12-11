@@ -32,10 +32,10 @@ Answer `y` to add the marketplace, then pick a scope.
 The flames follow the real context usage. To preview a level:
 
 ```
-/vlammen 75
+/burn 75
 ```
 
-`/vlammen auto` (or `/vlammen` without a value) returns to the real context usage.
+`/burn auto` (or `/burn` without a value) returns to the real context usage.
 
 ## License
 

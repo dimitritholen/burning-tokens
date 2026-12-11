@@ -111,7 +111,7 @@ export const register: Register = on => {
   let real = 0
   let test: number | undefined
 
-  // `next` is het gemeten contextgebruik; een testwaarde van /vlammen gaat voor.
+  // `next` is het gemeten contextgebruik; een testwaarde van /burn gaat voor.
   const measure = (next: number | undefined): boolean => {
     real = next ?? real
     percent = test ?? real
@@ -130,8 +130,8 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
     await $.command.register({
-      name: 'vlammen',
-      description: 'Test het vuurthema: /vlammen 80 toont de vlammen bij 80% context, /vlammen auto volgt weer de echte context',
+      name: 'burn',
+      description: 'Test het vuurthema: /burn 80 toont de vlammen bij 80% context, /burn auto volgt weer de echte context',
     })
     measure((await $.session.usage()).context.percent)
     const set = await $.theme.set(LOOK)
@@ -143,7 +143,7 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'vlammen' }, ($, e) => {
+  on('command.run', { command: 'burn' }, ($, e) => {
     const arg = e.args.trim().replace('%', '')
     const value = Number(arg)
 
@@ -152,7 +152,7 @@ export const register: Register = on => {
     } else if (Number.isFinite(value) && value >= 0 && value <= 100) {
       test = Math.round(value)
     } else {
-      return { text: 'Geef een getal van 0 tot 100, of auto: bijvoorbeeld /vlammen 80.' }
+      return { text: 'Geef een getal van 0 tot 100, of auto: bijvoorbeeld /burn 80.' }
     }
     measure(undefined)
     $.ui.invalidate('ui.render')
@@ -161,7 +161,7 @@ export const register: Register = on => {
       text:
         test === undefined
           ? `De vlammen volgen weer de echte context (${real}%).`
-          : `Testwaarde: vlammen zoals bij ${test}% context. /vlammen auto zet dit terug.`,
+          : `Testwaarde: vlammen zoals bij ${test}% context. /burn auto zet dit terug.`,
     }
   })
 
