@@ -1,0 +1,6 @@
+{
+  "name": "context-vlammen",
+  "version": "0.1.0",
+  "description": "Donker vuurthema: vanaf 50% contextgebruik laaien er vlammen op vanaf de onderrand, steeds hoger naarmate de context volloopt.",
+  "license": "MIT"
+}
