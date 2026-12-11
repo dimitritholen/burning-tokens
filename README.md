@@ -4,7 +4,7 @@
 from the bottom edge once context usage passes 50%, and climb higher as the
 context fills up.
 
-[Watch the demo](img/demo.mp4)
+https://github.com/user-attachments/assets/7b67a70d-a5d3-4d15-9154-57b21b389b09
 
 ## Where it works
 
