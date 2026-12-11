@@ -27,7 +27,7 @@ const { theme, problems } = makeColors({
 
 const LOOK: ThemeSetArgs = {
   colors: theme,
-  backdrop: { scene: SCENE, glass: { blur: 22, tint: '#0c090a', opacity: 0.74 } },
+  backdrop: { scene: SCENE, glass: { blur: 4, tint: '#0c090a', opacity: 0.6 } },
 }
 
 // Context usage (0-100) to fire level (0-1): off below 50%, small flames at 50%,
