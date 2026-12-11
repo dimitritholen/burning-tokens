@@ -4,7 +4,9 @@
 theme where flames rise from the bottom edge once context usage passes 50%,
 and climb higher as the context fills up.
 
-https://github.com/user-attachments/assets/7b67a70d-a5d3-4d15-9154-57b21b389b09
+
+https://github.com/user-attachments/assets/63b558d0-81f0-4f9f-88b8-dbec512ac5d6
+
 
 | Context usage | What you see |
 | --- | --- |
