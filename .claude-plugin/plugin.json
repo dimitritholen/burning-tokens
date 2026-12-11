@@ -1,6 +1,6 @@
 {
   "name": "burning-tokens",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "Dark fire theme: once context usage passes 50%, flames rise from the bottom edge, climbing higher as the context fills up.",
   "license": "MIT"
 }
