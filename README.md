@@ -1,17 +1,17 @@
 # burning-tokens
 
-`burning-tokens` is a mod for Claude Code: a dark fire theme where flames rise
-from the bottom edge once context usage passes 50%, and climb higher as the
-context fills up.
+`burning-tokens` is a mod for the Claude desktop and mobile apps: a dark fire
+theme where flames rise from the bottom edge once context usage passes 50%,
+and climb higher as the context fills up.
 
 https://github.com/user-attachments/assets/7b67a70d-a5d3-4d15-9154-57b21b389b09
 
 ## Where it works
 
-The mod installs and loads everywhere Claude Code runs, but the theme and the
-flames are only drawn in the Claude desktop app and the mobile app. The
-terminal (CLI) and the VS Code / JetBrains extensions do not draw themes or
-backdrops, so nothing is visible there.
+The theme and the flames are drawn only in the Claude desktop app and the
+mobile app. Claude Code (the terminal CLI and the VS Code / JetBrains
+extensions) does not render the animation: the mod is installed through it,
+but nothing is visible there.
 
 ## Install
 
