@@ -2,12 +2,12 @@ import type { Register, ThemeSetArgs } from 'claude-code'
 
 import { makeColors } from './make-colors.js'
 
-const NAME = 'context-vlammen'
-const SCENE = 'vuur'
+const NAME = 'burning-tokens'
+const SCENE = 'fire'
 
-// Palet van de vlammen-artifact: nachtzwart, warm wit, gloeiend oranje.
+// Palette of the flames artifact: night black, warm white, glowing orange.
 const { theme, problems } = makeColors({
-  label: 'Context in vlammen',
+  label: 'Burning tokens',
   only: 'dark',
   roles: { accent: '#ff7a1a', danger: '#e5484d', success: '#7fb069', warning: '#f2b03d', pro: '#d98cb3' },
   dark: {
@@ -30,8 +30,8 @@ const LOOK: ThemeSetArgs = {
   backdrop: { scene: SCENE, glass: { blur: 22, tint: '#0c090a', opacity: 0.74 } },
 }
 
-// Contextgebruik (0-100) naar vuurniveau (0-1): onder 50% uit, bij 50% kleine
-// vlammetjes, daarna steeds hoger tot wild vuur bij een volle context.
+// Context usage (0-100) to fire level (0-1): off below 50%, small flames at 50%,
+// then ever higher up to a wild fire at a full context.
 function fireLevel(percent: number): number {
   if (percent < 50) {
     return 0
@@ -40,7 +40,7 @@ function fireLevel(percent: number): number {
   return Math.min(1, 0.3 + ((percent - 50) / 50) * 0.7)
 }
 
-// Stilstaand beeld voor waar geen shader speelt (mobiel, minder beweging): in vijf stappen.
+// Still image where no shader runs (mobile, reduced motion): in five steps.
 const STEPS = [0, 0.3, 0.55, 0.8, 0.93]
 const HEIGHTS = [0, 60, 200, 430, 720]
 const stills = new Map<number, string>()
@@ -111,7 +111,7 @@ export const register: Register = on => {
   let real = 0
   let test: number | undefined
 
-  // `next` is het gemeten contextgebruik; een testwaarde van /vlammen gaat voor.
+  // `next` is the measured context usage; a test value from /burn takes precedence.
   const measure = (next: number | undefined): boolean => {
     real = next ?? real
     percent = test ?? real
@@ -130,8 +130,8 @@ export const register: Register = on => {
       $.ui.toast(unpainted)
     }
     await $.command.register({
-      name: 'vlammen',
-      description: 'Test het vuurthema: /vlammen 80 toont de vlammen bij 80% context, /vlammen auto volgt weer de echte context',
+      name: 'burn',
+      description: 'Preview the fire theme: /burn 80 shows the flames at 80% context, /burn auto follows the real context again',
     })
     measure((await $.session.usage()).context.percent)
     const set = await $.theme.set(LOOK)
@@ -143,16 +143,16 @@ export const register: Register = on => {
     return next(e)
   })
 
-  on('command.run', { command: 'vlammen' }, ($, e) => {
+  on('command.run', { command: 'burn' }, ($, e) => {
     const arg = e.args.trim().replace('%', '')
     const value = Number(arg)
 
-    if (arg === '' || arg === 'auto' || arg === 'uit') {
+    if (arg === '' || arg === 'auto' || arg === 'off') {
       test = undefined
     } else if (Number.isFinite(value) && value >= 0 && value <= 100) {
       test = Math.round(value)
     } else {
-      return { text: 'Geef een getal van 0 tot 100, of auto: bijvoorbeeld /vlammen 80.' }
+      return { text: 'Give a number from 0 to 100, or auto: for example /burn 80.' }
     }
     measure(undefined)
     $.ui.invalidate('ui.render')
@@ -160,8 +160,8 @@ export const register: Register = on => {
     return {
       text:
         test === undefined
-          ? `De vlammen volgen weer de echte context (${real}%).`
-          : `Testwaarde: vlammen zoals bij ${test}% context. /vlammen auto zet dit terug.`,
+          ? `The flames follow the real context again (${real}%).`
+          : `Test value: flames as at ${test}% context. /burn auto resets this.`,
     }
   })
 
@@ -183,10 +183,10 @@ export const register: Register = on => {
     }
     const { Shader, Svg } = $.ui.resolve(e)
     const alt =
-      level > 0 ? `Vlammen vanaf de onderrand: de context is voor ${percent}% gevuld` : 'Donkere nacht zonder vuur'
+      level > 0 ? `Flames rising from the bottom edge: the context is ${percent}% full` : 'Dark night without fire'
 
     return (
-      <Shader module="./vuur.ts" values={{ level }}>
+      <Shader module="./fire.ts" values={{ level }}>
         <Svg source={still(stepOf(level))} alt={alt} />
       </Shader>
     )
