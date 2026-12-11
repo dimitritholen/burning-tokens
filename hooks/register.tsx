@@ -136,7 +136,7 @@ export const register: Register = on => {
     measure((await $.session.usage()).context.percent)
     const set = await $.theme.set(LOOK)
 
-    if (!set.isDrawn) {
+    if (!set.isDrawn && set.requestId === undefined) {
       $.ui.log(`${NAME}: ${set.reason}`)
     }
 
