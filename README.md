@@ -1,6 +1,6 @@
 # burning-tokens
 
-`context-vlammen` is a mod for Claude Code: a dark fire theme where flames rise
+`burning-tokens` is a mod for Claude Code: a dark fire theme where flames rise
 from the bottom edge once context usage passes 50%, and climb higher as the
 context fills up.
 
@@ -16,13 +16,13 @@ backdrops, so nothing is visible there.
 At the prompt of a Claude Code terminal session:
 
 ```
-/plugin install context-vlammen --marketplace dimitritholen/burning-tokens
+/plugin install burning-tokens --marketplace dimitritholen/burning-tokens
 ```
 
 Or from a shell:
 
 ```bash
-claude plugin install context-vlammen --marketplace dimitritholen/burning-tokens
+claude plugin install burning-tokens --marketplace dimitritholen/burning-tokens
 ```
 
 Answer `y` to add the marketplace, then pick a scope.

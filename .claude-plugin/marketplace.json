@@ -1,5 +1,5 @@
 {
   "name": "burning-tokens",
   "owner": { "name": "dimitritholen" },
-  "plugins": [{ "name": "context-vlammen", "source": "./" }]
+  "plugins": [{ "name": "burning-tokens", "source": "./" }]
 }

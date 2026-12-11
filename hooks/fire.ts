@@ -3,7 +3,7 @@ import {
   vec3, vec4,
 } from 'claude-code/shader'
 
-// level: 0 = uit, 1 = wild vuur. De app laat de waarde zelf vloeiend inlopen.
+// level: 0 = off, 1 = wild fire. The app eases the value in smoothly itself.
 const v = values({ level: [0, 1] })
 
 function hash(p0: vec3): number {
@@ -35,7 +35,7 @@ function fbm(p0: vec3): number {
   return s / 0.9
 }
 
-// Vlamhoogte als deel van de vensterhoogte
+// Flame height as a fraction of the window height
 function heightCurve(l: number): number {
   let h = mix(0, 0.04, smoothstep(0, 0.25, l))
   h = mix(h, 0.14, smoothstep(0.25, 0.5, l))
@@ -80,7 +80,7 @@ export default shader({
       col = vec3(mix(col, vec3(1, 0.74, 0.2), smoothstep(0.48, 0.78, i)))
       col = vec3(mix(col, vec3(1, 0.93, 0.62), smoothstep(0.8, 1, i)))
 
-      // Gloeiend bed onderaan en warme gloed boven de vlammen
+      // Glowing bed at the bottom and warm glow above the flames
       const bed = smoothstep(0.022, 0, y) * (0.55 + 0.45 * noise(vec3(x * 40, t, 2))) * smoothstep(0, 0.12, l)
       col = vec3(col + vec3(1, 0.32, 0.05) * bed * 0.8)
       const glow = exp(-y / (H * 1.3 + 0.03)) * on * (0.1 + 0.16 * l)
