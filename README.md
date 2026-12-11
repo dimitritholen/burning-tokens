@@ -4,6 +4,10 @@
 from the bottom edge once context usage passes 50%, and climb higher as the
 context fills up.
 
+<video src="https://github.com/dimitritholen/burning-tokens/raw/main/img/demo.mp4" controls muted width="100%"></video>
+
+[Watch the demo](img/demo.mp4)
+
 ## Where it works
 
 The mod installs and loads everywhere Claude Code runs, but the theme and the
