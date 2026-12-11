@@ -6,6 +6,12 @@ and climb higher as the context fills up.
 
 https://github.com/user-attachments/assets/7b67a70d-a5d3-4d15-9154-57b21b389b09
 
+| Context usage | What you see |
+| --- | --- |
+| Below 50% | No flames, just the dark theme<br>![No flames below 50% context](img/0.png) |
+| 50% | Small flames along the bottom edge<br>![Small flames at 50% context](img/50.png) |
+| 75% | The fire climbs halfway up the window<br>![Higher flames at 75% context](img/75.png) |
+
 ## Where it works
 
 The theme and the flames are drawn only in the Claude desktop app and the
